@@ -27,10 +27,25 @@ class CP_LD_Approvals {
 
 	public function __construct() {
 		add_action( 'add_meta_boxes', array( $this, 'add_box' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'save_post', array( $this, 'save_box' ), 10, 2 );
 		add_shortcode( 'cp_ld_approval_number', array( $this, 'approval_shortcode' ) );
 		add_shortcode( 'cp_ld_certificate_expires', array( $this, 'expires_shortcode' ) );
 		add_shortcode( 'cp_ld_certificate_status', array( $this, 'status_shortcode' ) );
+	}
+
+	/**
+	 * "Add a row" in the Approval numbers box: on the course, quiz and group edit screens only.
+	 */
+	public function enqueue( $hook ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+			return;
+		}
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->post_type, self::post_types(), true ) ) {
+			return;
+		}
+		wp_enqueue_script( 'cp-ld-approvals', CP_LD_URL . 'assets/js/approvals.js', array(), CP_LD_VERSION, true );
 	}
 
 	private static function post_types() {
@@ -278,7 +293,7 @@ class CP_LD_Approvals {
 				. '<td><input type="text" class="regular-text" name="cp_ld_approval_number[]" value="' . esc_attr( $r['number'] ) . '" /></td></tr>';
 		}
 		echo '</tbody></table>';
-		echo '<p><button type="button" class="button" onclick="var b=document.querySelector(\'#cp-ld-approvals tbody\'),r=b.rows[b.rows.length-1].cloneNode(true);r.querySelectorAll(\'input\').forEach(function(i){i.value=\'\';});b.appendChild(r);">' . esc_html__( 'Add a row', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '</button></p>';
+		echo '<p><button type="button" class="button" id="cp-ld-approvals-add">' . esc_html__( 'Add a row', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '</button></p>';
 		echo '<p class="description">' . esc_html__( 'On the certificate: [cp_ld_approval_number before="Approval #: "]. To remove a row, empty its number.', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '</p>';
 	}
 

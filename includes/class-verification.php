@@ -110,7 +110,8 @@ class CP_LD_Verification {
 			}
 		}
 
-		// Render.
+		// Render (a page of its own: its style is printed by the template with wp_print_styles).
+		wp_register_style( 'cp-ld-verify', CP_LD_URL . 'assets/css/verify.css', array(), CP_LD_VERSION );
 		include CP_LD_DIR . 'templates/verify.php';
 		exit;
 	}
@@ -139,7 +140,7 @@ class CP_LD_Verification {
 			: '';
 
 		// Course progress: steps completed / total.
-		$progress = learndash_get_course_progress( $user_id, $course_id );
+		$progress = function_exists( 'learndash_get_course_progress' ) ? learndash_get_course_progress( $user_id, $course_id ) : null;
 		if ( is_array( $progress ) ) {
 			$data['steps_completed'] = isset( $progress['completed'] ) ? (int) $progress['completed'] : 0;
 			$data['steps_total']     = isset( $progress['total'] )     ? (int) $progress['total']     : 0;
@@ -236,12 +237,12 @@ class CP_LD_Verification {
 			: '';
 
 		// Courses in the group and which are completed.
-		$courses = learndash_group_enrolled_courses( $group_id );
+		$courses = function_exists( 'learndash_group_enrolled_courses' ) ? (array) learndash_group_enrolled_courses( $group_id ) : array();
 		$completed_courses = array();
 		$pending_courses   = array();
 
 		foreach ( $courses as $cid ) {
-			$status = learndash_course_status( $cid, $user_id );
+			$status = function_exists( 'learndash_course_status' ) ? learndash_course_status( $cid, $user_id ) : '';
 			if ( $status === 'completed' ) {
 				$completed_courses[] = get_the_title( $cid );
 			} else {

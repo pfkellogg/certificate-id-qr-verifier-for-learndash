@@ -22,8 +22,8 @@ class CP_LD_Photo_Manager {
 		add_action( 'wp_ajax_cp_ld_upload_photo',  array( $this, 'ajax_upload' ) );
 		add_action( 'wp_ajax_cp_ld_delete_photo',  array( $this, 'ajax_delete' ) );
 
-		// Enqueue frontend assets.
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend' ) );
+		// The upload form's style and script are enqueued by the Photo Upload block itself (CP_LD_Photo_Block), only
+		// on the page that shows it.
 	}
 
 	private static $GRAVATAR_PX = array(
@@ -72,7 +72,14 @@ class CP_LD_Photo_Manager {
 		return get_avatar_url( $user_id, array( 'size' => $px ) );
 	}
 
+	/**
+	 * Whether gravatar.com has a picture for this email. Asked only when the admin switched on "Use a learner's
+	 * Gravatar" (Settings > Certificate Verifier) and learner photos are on; otherwise this never contacts gravatar.com.
+	 */
 	public static function has_gravatar( $email ) {
+		if ( ! CP_LD_Settings::use_gravatar() || CP_LD_Settings::is_photo_bypassed() || ! $email ) {
+			return false;
+		}
 		$cache_key = 'cp_ld_grav_' . md5( $email );
 		$cached    = get_transient( $cache_key );
 		if ( $cached !== false ) {
@@ -235,7 +242,7 @@ class CP_LD_Photo_Manager {
 		return is_array( $log ) ? $log : array();
 	}
 
-	public function enqueue_frontend() {
+	public static function enqueue_frontend() {
 		$user_id = get_current_user_id();
 		wp_enqueue_style( 'cp-ld-frontend', CP_LD_URL . 'assets/css/frontend.css', array(), CP_LD_VERSION );
 		wp_enqueue_script( 'cp-ld-frontend', CP_LD_URL . 'assets/js/frontend.js', array(), CP_LD_VERSION, true );

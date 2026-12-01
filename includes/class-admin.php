@@ -22,8 +22,27 @@ class CP_LD_Admin {
 		add_action( 'wp_ajax_cp_ld_delete_log_entry',       array( $this, 'ajax_delete_log_entry' ) );
 		add_action( 'wp_ajax_cp_ld_delete_all_log_entries',  array( $this, 'ajax_delete_all_log_entries' ) );
 
+		// The profile screen's script, on the profile screens only.
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_profile' ) );
+
 		// Frontend notice when photo is missing.
-		add_action( 'wp_head', array( $this, 'maybe_notice' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_notice' ) );
+	}
+
+	public function enqueue_profile( $hook ) {
+		if ( 'profile.php' !== $hook && 'user-edit.php' !== $hook ) {
+			return;
+		}
+		wp_enqueue_script( 'cp-ld-profile', CP_LD_URL . 'assets/js/profile.js', array(), CP_LD_VERSION, true );
+		wp_localize_script( 'cp-ld-profile', 'cpLdProfile', array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			't'       => array(
+				'confirmOne' => __( 'Delete this log entry?', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
+				'confirmAll' => __( 'Delete ALL log entries? This cannot be undone.', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
+				'delete'     => __( 'Delete', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
+				'deleteAll'  => __( 'Delete All Log Entries', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
+			),
+		) );
 	}
 
 	// -----------------------------------------------------------------------
@@ -41,13 +60,7 @@ class CP_LD_Admin {
 		$source       = $has_upload ? 'custom' : ( $has_gravatar ? 'gravatar' : 'none' );
 		wp_nonce_field( 'cp_ld_profile_photo_' . $user->ID, 'cp_ld_profile_nonce' );
 		?>
-		<script>
-		(function(){
-			var f = document.getElementById('your-profile');
-			if (f) f.enctype = 'multipart/form-data';
-		})();
-		</script>
-		<h3 id="cp-ld-photo"><?php esc_html_e( 'Certificate Photo', 'aikellogg-certificate-id-qr-verifier-for-learndash' ); ?></h3>
+		<h3 id="cp-ld-photo" data-gravatar="<?php echo esc_url( $has_gravatar ? $gravatar_url : '' ); ?>" data-custom="<?php echo esc_url( $photo_url ? $photo_url : '' ); ?>"><?php esc_html_e( 'Certificate Photo', 'aikellogg-certificate-id-qr-verifier-for-learndash' ); ?></h3>
 		<table class="form-table">
 			<tr>
 				<th><?php esc_html_e( 'Photo', 'aikellogg-certificate-id-qr-verifier-for-learndash' ); ?></th>
@@ -162,68 +175,9 @@ class CP_LD_Admin {
 					<?php endif; ?>
 
 					<?php if ( $can_delete_log && ! empty( $log ) ) : ?>
-					<script>
-					(function(){
-						var nonce = <?php echo wp_json_encode( wp_create_nonce( 'cp_ld_delete_log' ) ); ?>;
-						var ajaxUrl = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;
-						document.querySelectorAll('.cp-ld-delete-log-entry').forEach(function(btn){
-							btn.addEventListener('click', function(){
-								if (!confirm(<?php echo wp_json_encode( __( 'Delete this log entry?', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) ); ?>)) return;
-								var row = btn.closest('tr');
-								btn.disabled = true;
-								btn.textContent = '…';
-								var xhr = new XMLHttpRequest();
-								xhr.open('POST', ajaxUrl);
-								xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-								xhr.onload = function(){
-									if (xhr.status === 200) { row.remove(); } else { btn.disabled = false; btn.textContent = <?php echo wp_json_encode( __( 'Delete', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) ); ?>; }
-								};
-								xhr.send('action=cp_ld_delete_log_entry&nonce='+encodeURIComponent(nonce)+'&index='+encodeURIComponent(btn.dataset.index));
-							});
-						});
-						var delAll = document.getElementById('cp-ld-delete-all-log');
-						if (delAll) {
-							delAll.addEventListener('click', function(){
-								if (!confirm(<?php echo wp_json_encode( __( 'Delete ALL log entries? This cannot be undone.', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) ); ?>)) return;
-								delAll.disabled = true;
-								delAll.textContent = '…';
-								var xhr = new XMLHttpRequest();
-								xhr.open('POST', ajaxUrl);
-								xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-								xhr.onload = function(){
-									if (xhr.status === 200) { delAll.closest('div').remove(); } else { delAll.disabled = false; delAll.textContent = <?php echo wp_json_encode( __( 'Delete All Log Entries', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) ); ?>; }
-								};
-								xhr.send('action=cp_ld_delete_all_log_entries&nonce='+encodeURIComponent(nonce));
-							});
-						}
-					})();
-					</script>
+						<span id="cp-ld-log-data" hidden data-nonce="<?php echo esc_attr( wp_create_nonce( 'cp_ld_delete_log' ) ); ?>"></span>
 					<?php endif; ?>
 
-					<?php if ( $has_gravatar ) : ?>
-					<script>
-					(function(){
-						var sel = document.querySelector('select[name="cp_ld_photo_source"]');
-						if (!sel) return;
-						var uploadRow = document.getElementById('cp-ld-profile-upload-row');
-						var preview   = document.getElementById('cp-ld-profile-preview');
-						var gravUrl   = <?php echo wp_json_encode( $gravatar_url ); ?>;
-						var customUrl = <?php echo wp_json_encode( $photo_url ); ?>;
-
-						function toggle() {
-							if (sel.value === 'gravatar') {
-								if (uploadRow) uploadRow.style.display = 'none';
-								if (preview && gravUrl) { preview.src = gravUrl; preview.style.display = ''; }
-							} else {
-								if (uploadRow) uploadRow.style.display = '';
-								if (preview && customUrl) { preview.src = customUrl; preview.style.display = ''; }
-							}
-						}
-						toggle();
-						sel.addEventListener('change', toggle);
-					})();
-					</script>
-					<?php endif; ?>
 				</td>
 			</tr>
 		</table>
@@ -348,13 +302,19 @@ class CP_LD_Admin {
 	// -----------------------------------------------------------------------
 
 	public function maybe_notice() {
-		if ( isset( $_GET['cp_ld_notice'] ) && $_GET['cp_ld_notice'] === 'photo_required' && is_user_logged_in() ) {
-			echo '<script>document.addEventListener("DOMContentLoaded",function(){'
-				. 'var n=document.createElement("div");'
-				. 'n.className="cp-ld-notice-bar";'
-				. 'n.innerHTML=' . wp_json_encode( '<strong>' . esc_html__( 'A certificate photo is required before you can download your certificate.', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '</strong>' ) . ';'
-				. 'document.body.prepend(n);'
-				. '});</script>';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message, changes nothing.
+		$notice = isset( $_GET['cp_ld_notice'] ) ? sanitize_key( wp_unslash( $_GET['cp_ld_notice'] ) ) : '';
+		if ( 'photo_required' !== $notice || ! is_user_logged_in() ) {
+			return;
 		}
+		wp_enqueue_style( 'cp-ld-frontend', CP_LD_URL . 'assets/css/frontend.css', array(), CP_LD_VERSION );
+		wp_register_script( 'cp-ld-notice', false, array(), CP_LD_VERSION, true );
+		wp_enqueue_script( 'cp-ld-notice' );
+		wp_add_inline_script(
+			'cp-ld-notice',
+			'(function(){var n=document.createElement("div");n.className="cp-ld-notice-bar";n.innerHTML='
+				. wp_json_encode( '<strong>' . esc_html__( 'A certificate photo is required before you can download your certificate.', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '</strong>' )
+				. ';document.body.prepend(n);})();'
+		);
 	}
 }

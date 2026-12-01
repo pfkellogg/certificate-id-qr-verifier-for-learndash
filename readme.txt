@@ -4,7 +4,7 @@ Tags: learndash, certificate, qr code, verification, lms
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,12 +12,12 @@ Puts a unique ID and a scannable QR code on LearnDash certificates. Anyone can s
 
 == Description ==
 
-**The original.** Patrick Kellogg created the first certificate tracker and verifier for LearnDash. He founded eLearning Complete, where he built it (he is no longer affiliated with eLearning Complete), and this free plugin is its successor.
+A certificate is only worth something if people can trust it. This plugin adds two things to LearnDash certificates:
 
-A certificate is only worth something if people can trust it. This plugin adds two things to every LearnDash certificate:
+* **A QR code**, added to every certificate automatically. Scan it with any phone camera and it opens a public page on your site that says **Certificate Verified**, with the learner's name, the course (or quiz, or group), and when it was completed.
+* **A unique certificate ID**, such as `FSB-1795464733-6-1`, shown on the verification page. To print it on the certificate too, add the `[cp_ld_certificate_id]` shortcode to your certificate template (see "Where things go" below), so the two can be compared.
 
-* **A QR code.** Scan it with any phone camera and it opens a public page on your site that says **Certificate Verified**, with the learner's name, the course (or quiz, or group), and when it was completed.
-* **A unique certificate ID**, such as `FSB-1795464733-6-1`, printed on the certificate and shown on the verification page, so the two can be compared.
+It needs LearnDash. Without it the plugin does nothing and says so on the Plugins screen.
 
 The link in the QR code is signed with your site's secret keys, so it can't be forged: change one character, or point it at another learner, and the page says "Certificate could not be verified". If the learner's course data is deleted, the certificate no longer verifies. Nothing extra is stored in the database.
 
@@ -25,7 +25,7 @@ The QR code is made by the plugin itself, on your server. It doesn't use an outs
 
 = Where things go =
 
-With no setup, every certificate gets the QR code in the bottom-right corner, labelled "Scan to verify". To move it, or add the ID, put these shortcodes in your LearnDash certificate (positions are in millimetres from the top-left corner of the page):
+With no setup, every certificate gets the QR code in the bottom-right corner, labelled "Scan to verify". The ID is printed only where you put its shortcode. To move the QR code, or to print the ID, put these shortcodes in your LearnDash certificate (positions are in millimetres from the top-left corner of the page):
 
 * `[cp_ld_certificate qr_x="240" qr_y="155" qr_size="36" show_url="1"]` — where the QR code goes, its size, and (with `show_url="1"`) the verification link printed under it.
 * `[cp_ld_certificate_id prefix="FSB" size="5"]` — the certificate ID, with your own prefix (CERT if you leave it out). The verification page shows the same ID.
@@ -81,7 +81,11 @@ Under **Settings → Certificate Verifier** you can also require a photo of the 
 
 The verification page is public, by design: anyone who sees a certificate can scan it. It shows the learner's name, the course and completion details, and (if photos are switched on) their photo. It does not show their email address. Mention certificate verification in your site's privacy policy.
 
-When the photo is switched on and a learner hasn't uploaded one, their Gravatar is used if they have one: the plugin then loads it from Gravatar (gravatar.com, by Automattic; see https://automattic.com/privacy/). With the photo off (the default) the plugin contacts no outside service.
+= External services =
+
+The plugin contacts no outside service unless you switch on both the learner photo and **Use a learner's Gravatar as their photo** (Settings → Certificate Verifier; both are off by default). Then, for a learner who hasn't uploaded a photo, it sends a hash (MD5) of the learner's email address to Gravatar (gravatar.com, a service by Automattic) to see whether they have a picture, and shows that picture on their certificate and verification page. Gravatar's terms: https://wordpress.com/tos/ and privacy policy: https://automattic.com/privacy/
+
+The QR code is made on your server: no outside QR service is used.
 
 LearnDash is a trademark of its owner. This plugin is independent: it is not made or endorsed by LearnDash, nor by eLearning Complete.
 
@@ -89,7 +93,7 @@ LearnDash is a trademark of its owner. This plugin is independent: it is not mad
 
 1. Install and activate **LearnDash**, and set up a certificate for a course, quiz or group.
 2. Install **AIKellogg Certificate ID & QR Verifier for LearnDash** from **Plugins → Add New**, or upload the zip, and activate it.
-3. That's all: certificates now carry a QR code. Optionally add the shortcodes above to place the code and print the ID.
+3. That's all: certificates now carry a QR code. Add `[cp_ld_certificate_id]` to your certificate template to print the ID, and optionally `[cp_ld_certificate]` to place the QR code.
 
 == Frequently Asked Questions ==
 
@@ -119,7 +123,7 @@ Deactivate them and keep your templates and verification page as they are: see "
 
 = I use the FastDash / SlashDash Toolkit's Certificate Verifier module =
 
-Use one or the other: with both active, certificates would get two QR codes. The plugin warns you on the admin screens.
+Use one or the other: with both active, certificates would get two QR codes. The plugin warns you on the Plugins screen.
 
 == Screenshots ==
 
@@ -131,6 +135,12 @@ Use one or the other: with both active, certificates would get two QR codes. The
 6. Approval numbers by date, on the course edit screen.
 
 == Changelog ==
+
+= 1.2.2 =
+* Gravatar is used only when you switch it on (new setting, off by default); until then the plugin never contacts gravatar.com.
+* Scripts and styles load as files, only on the screens that use them.
+* Checks that LearnDash is active before using it, and says so on the Plugins screen when it isn't.
+* Clearer description: the QR code is automatic, the printed ID comes from a shortcode.
 
 = 1.2.1 =
 * New name for the WordPress.org directory: AIKellogg Certificate ID & QR Verifier for LearnDash (text domain aikellogg-certificate-id-qr-verifier-for-learndash). Nothing else changes: your settings, certificate IDs and photos stay as they are.
@@ -157,6 +167,9 @@ Use one or the other: with both active, certificates would get two QR codes. The
 * First version.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Gravatar is now off unless you switch it on in Settings → Certificate Verifier. Turn it on there if your learners' Gravatars were used as their certificate photos.
 
 = 1.2.1 =
 A new name for the WordPress.org directory; nothing else changes.

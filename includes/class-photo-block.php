@@ -34,9 +34,11 @@ class CP_LD_Photo_Block {
 	}
 
 	public function render_block( $attributes, $content ) {
+		wp_enqueue_style( 'cp-ld-frontend', CP_LD_URL . 'assets/css/frontend.css', array(), CP_LD_VERSION );
 		if ( ! is_user_logged_in() ) {
 			return '<p class="cp-ld-notice">' . esc_html__( 'Please log in to manage your certificate photo.', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '</p>';
 		}
+		CP_LD_Photo_Manager::enqueue_frontend();
 		ob_start();
 		include CP_LD_DIR . 'templates/upload-form.php';
 		return ob_get_clean();
