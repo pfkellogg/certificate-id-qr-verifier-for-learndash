@@ -1,10 +1,10 @@
 === AIKellogg Certificate ID & QR Verifier for LearnDash ===
 Contributors: pfkellogg
 Tags: learndash, certificate, qr code, verification, lms
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,15 +77,35 @@ The plugin's GitHub page has a landscape certificate background (US Letter, navy
 
 Under **Settings → Certificate Verifier** you can also require a photo of the learner: certificates then show it, the verification page shows it too, and learners without a photo are asked to upload one (with the **Certificate Photo Upload** block) before they can download a certificate. The photo is frozen on each certificate when it's first issued, and photo changes are logged. It's off unless you switch it on.
 
+= Optional: keep a copy of every certificate =
+
+Switch on **Settings → Certificate Verifier → Certificate store** and every certificate your learners earn is kept on your site, as the PDF LearnDash made (QR code, ID and all) and a picture of it:
+
+* **Saved the moment it's earned** (a course or group completed, a quiz passed), or the first time it's opened.
+* **Emailed** if you like: one email to the learner with the certificate attached, and copies to their group leaders, the site admin, or any address you add. **Send me a test email** shows you what it looks like.
+* **LearnDash LMS → Certificate Store** lists them all: search by name, email, course or certificate ID, filter by course and date, sort, view, download the PDF, email it again, or download a CSV.
+* **A My Certificates page for learners**, made with one click (or the **My Certificates** block, or `[cp_ld_my_certificates]`): each learner sees their certificates, downloads them, and can **share** one. A shared certificate's picture shows on its verification page, the same page its QR code opens, so an employer sees the certificate itself. Group leaders also get a **My learners** tab.
+* **Private by default.** Files are stored in `uploads/aikellogg-certificates/` under names nobody can guess, and are sent only to the learner, administrators and (if you allow it) the learner's group leaders. Only the picture of a certificate its learner shared is public.
+
+Pictures are made on your server when PHP's Imagick can read PDFs; on servers where it can't, your browser makes them the next time you open the Certificate Store (with pdf.js, included). If you used **Certificate Library for LearnDash**, the store stays off while it's active, and brings its certificates in with one click; its links keep working.
+
+The store adds one database table, and is removed with the plugin only if you choose that (Advanced).
+
 = Privacy =
 
 The verification page is public, by design: anyone who sees a certificate can scan it. It shows the learner's name, the course and completion details, and (if photos are switched on) their photo. It does not show their email address. Mention certificate verification in your site's privacy policy.
+
+With the certificate store on, the site keeps a copy of each certificate a learner earns. It works with WordPress's **Export Personal Data** and **Erase Personal Data** tools, removes a learner's certificates when the learner is deleted, and suggests text for your privacy policy.
 
 = External services =
 
 The plugin contacts no outside service unless you switch on both the learner photo and **Use a learner's Gravatar as their photo** (Settings → Certificate Verifier; both are off by default). Then, for a learner who hasn't uploaded a photo, it sends a hash (MD5) of the learner's email address to Gravatar (gravatar.com, a service by Automattic) to see whether they have a picture, and shows that picture on their certificate and verification page. Gravatar's terms: https://wordpress.com/tos/ and privacy policy: https://automattic.com/privacy/
 
 The QR code is made on your server: no outside QR service is used.
+
+= Included library =
+
+The certificate store includes **pdf.js** 6.5.438 by Mozilla (Apache License 2.0, `assets/vendor/pdfjs/LICENSE`), used only in an administrator's browser to make certificate pictures on servers that can't. Its source: https://github.com/mozilla/pdf.js (the files are its official build: https://github.com/mozilla/pdf.js/releases/tag/v6.5.438).
 
 LearnDash is a trademark of its owner. This plugin is independent: it is not made or endorsed by LearnDash, nor by eLearning Complete.
 
@@ -125,6 +145,15 @@ Deactivate them and keep your templates and verification page as they are: see "
 
 Use one or the other: with both active, certificates would get two QR codes. The plugin warns you on the Plugins screen.
 
+= Where are saved certificates kept, and who can open them? =
+In `wp-content/uploads/aikellogg-certificates/`, never in the plugin's folder (updates don't touch them). Every link goes through WordPress, which sends a certificate only to its learner, administrators and, if you allow it, the learner's group leaders. On Apache and LiteSpeed the folder refuses direct requests; on any server the file names carry a random part nobody can guess.
+
+= Certificates were earned before I switched the store on =
+They're saved the first time they're opened. On the My Certificates page, a learner sees them with an **Open certificate** button: opening it saves it.
+
+= Saving at the moment it's earned doesn't work on my host =
+It needs your site to be able to reach itself (Tools → Site Health, "loopback request"). Without that, the email still goes out, with a link to the certificate, and it's saved the first time it's opened.
+
 == Screenshots ==
 
 1. A landscape certificate with its ID, approval number, status and QR code (the sample background from the plugin's GitHub page).
@@ -135,6 +164,12 @@ Use one or the other: with both active, certificates would get two QR codes. The
 6. Approval numbers by date, on the course edit screen.
 
 == Changelog ==
+
+= 1.3.0 =
+* New, optional: the certificate store. Keep a copy of every certificate (PDF and picture), saved when it's earned or first opened; email it to the learner with copies to group leaders, the admin or other addresses; find, view, email and export them under LearnDash LMS → Certificate Store; a My Certificates page and block for learners, who can share a certificate on its verification page; group leaders see their learners'. Off until you switch it on.
+* Settings → Certificate Verifier now has two tabs: Photo & QR, and Certificate store.
+* Brings in certificates saved by Certificate Library for LearnDash, and keeps its links working.
+* Requires WordPress 6.2.
 
 = 1.2.2 =
 * Gravatar is used only when you switch it on (new setting, off by default); until then the plugin never contacts gravatar.com.

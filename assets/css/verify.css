@@ -131,3 +131,10 @@ body {
 	border-top: 1px solid #e8edf2; border-radius: 0 0 12px 12px;
 }
 .vc-footer a { color: #1a6da0; text-decoration: none; }
+
+/* A certificate its learner shared (the certificate store). */
+.vc-picture { margin: 0 0 24px; }
+.vc-picture a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(15, 23, 42, .08); line-height: 0; }
+.vc-picture img { width: 100%; height: auto; display: block; }
+.vc-picture a:focus-visible { outline: 3px solid #2271b1; outline-offset: 3px; }
+.vc-picture__note { margin: 8px 0 0; font-size: 13px; color: #64748b; text-align: center; }

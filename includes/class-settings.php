@@ -24,6 +24,37 @@ class CP_LD_Settings {
 		add_action( 'wp_ajax_cp_ld_delete_user_log', array( $this, 'ajax_delete_user_log' ) );
 	}
 
+	/** The settings page's address (a tab: '' for Photo & QR, 'store' for the certificate store). */
+	public static function url( $tab = '' ) {
+		$url = admin_url( 'options-general.php?page=cp-ld-settings' );
+		return $tab ? add_query_arg( 'tab', $tab, $url ) : $url;
+	}
+
+	/** The open tab. */
+	public static function tab() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab to show.
+		return ( isset( $_GET['tab'] ) && 'store' === sanitize_key( wp_unslash( $_GET['tab'] ) ) ) ? 'store' : '';
+	}
+
+	/** The tabs above both. */
+	public static function tabs() {
+		$tab = self::tab();
+		echo '<nav class="nav-tab-wrapper cp-ld-tabs" aria-label="' . esc_attr__( 'Certificate Verifier settings', 'aikellogg-certificate-id-qr-verifier-for-learndash' ) . '">';
+		foreach ( array(
+			''      => __( 'Photo & QR', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
+			'store' => __( 'Certificate store', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
+		) as $key => $label ) {
+			printf(
+				'<a href="%1$s" class="nav-tab%2$s"%3$s>%4$s</a>',
+				esc_url( self::url( $key ) ),
+				$tab === $key ? ' nav-tab-active' : '',
+				$tab === $key ? ' aria-current="page"' : '',
+				esc_html( $label )
+			);
+		}
+		echo '</nav>';
+	}
+
 	public function add_menu() {
 		add_options_page(
 			__( 'Certificate ID & QR Verifier', 'aikellogg-certificate-id-qr-verifier-for-learndash' ),
@@ -52,6 +83,10 @@ class CP_LD_Settings {
 	 */
 	public function enqueue( $hook ) {
 		if ( 'settings_page_cp-ld-settings' !== $hook ) {
+			return;
+		}
+		if ( 'store' === self::tab() ) {
+			CP_LD_Store_Settings::enqueue();
 			return;
 		}
 		wp_enqueue_style( 'cp-ld-settings', CP_LD_URL . 'assets/css/settings.css', array(), CP_LD_VERSION );
@@ -313,12 +348,18 @@ class CP_LD_Settings {
 			return;
 		}
 
+		if ( 'store' === self::tab() ) {
+			CP_LD_Store_Settings::render();
+			return;
+		}
+
 		$bypass   = self::is_photo_bypassed();
 		$gravatar = self::use_gravatar();
 		?>
 
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Certificate Photo Verifier Settings', 'aikellogg-certificate-id-qr-verifier-for-learndash' ); ?></h1>
+			<h1><?php esc_html_e( 'Certificate ID & QR Verifier', 'aikellogg-certificate-id-qr-verifier-for-learndash' ); ?></h1>
+			<?php self::tabs(); ?>
 
 			<div class="cp-ld-settings">
 

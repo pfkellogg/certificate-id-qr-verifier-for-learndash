@@ -1,0 +1,72 @@
+/* AIKellogg Certificate ID & QR Verifier: "My Certificates". Inherits the theme's font and colours where it can. */
+.cp-ld-my { --cp-ld-line: rgba(0, 0, 0, .12); --cp-ld-soft: rgba(0, 0, 0, .04); --cp-ld-mute: rgba(0, 0, 0, .6); --cp-ld-accent: #2271b1; margin: 1.5em 0; }
+.cp-ld-my .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.cp-ld-my__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--cp-ld-line); margin-bottom: 20px; }
+.cp-ld-my__tabs button {
+	font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px;
+	cursor: pointer; color: var(--cp-ld-mute);
+}
+.cp-ld-my__tabs button[aria-selected=true] { color: inherit; border-bottom-color: var(--cp-ld-accent); font-weight: 600; }
+.cp-ld-my__tabs button:focus-visible { outline: 2px solid var(--cp-ld-accent); outline-offset: -2px; }
+.cp-ld-my__n { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--cp-ld-soft); font-size: .8em; font-weight: 600; text-align: center; }
+
+.cp-ld-my__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.cp-ld-my__card { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--cp-ld-line); border-radius: 10px; overflow: hidden; background: #fff; color: #1d2327; }
+.cp-ld-my__card[hidden] { display: none; }
+.cp-ld-my__pic {
+	display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 11 / 8.5;
+	padding: 0; border: 0; border-bottom: 1px solid var(--cp-ld-line); background: #f6f7f7; cursor: zoom-in; overflow: hidden;
+}
+.cp-ld-my__pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.cp-ld-my__pic:hover img { transform: scale(1.03); }
+.cp-ld-my__pic:focus-visible { outline: 3px solid var(--cp-ld-accent); outline-offset: -3px; }
+.cp-ld-my__pic--none { cursor: default; }
+.cp-ld-my__pdf { font-weight: 700; letter-spacing: .1em; color: #a7aaad; font-size: 1.1em; }
+.cp-ld-my__body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.cp-ld-my__who { margin: 0; font-size: .85em; font-weight: 600; color: var(--cp-ld-accent); }
+.cp-ld-my__title { margin: 0; font-size: 1.05em; line-height: 1.3; }
+.cp-ld-my__meta { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .85em; color: #50575e; }
+.cp-ld-my__type { padding: 1px 8px; border-radius: 9px; background: #f0f6fc; color: #135e96; font-size: .9em; }
+.cp-ld-my__id { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78em; color: #50575e; word-break: break-all; }
+.cp-ld-my__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+.cp-ld-my__btn {
+	display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 14px; border-radius: 6px;
+	border: 1px solid var(--cp-ld-accent); color: var(--cp-ld-accent); background: #fff; text-decoration: none; font-size: .9em; font-weight: 600;
+}
+.cp-ld-my__btn:hover { background: #f0f6fc; }
+.cp-ld-my__btn--primary { background: var(--cp-ld-accent); color: #fff; }
+.cp-ld-my__btn--primary:hover { background: #135e96; color: #fff; }
+.cp-ld-my__btn:focus-visible { outline: 2px solid var(--cp-ld-accent); outline-offset: 2px; }
+
+.cp-ld-my__share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 10px; margin-top: 4px; border-top: 1px solid #f0f0f1; }
+.cp-ld-my__switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; position: relative; font-size: .9em; }
+.cp-ld-my__switch input { position: absolute; opacity: 0; width: 36px; height: 20px; margin: 0; cursor: pointer; }
+.cp-ld-my__track { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #8c8f94; transition: background .2s; flex: none; }
+.cp-ld-my__track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.cp-ld-my__switch input:checked + .cp-ld-my__track { background: #16a34a; }
+.cp-ld-my__switch input:checked + .cp-ld-my__track::after { transform: translateX(16px); }
+.cp-ld-my__switch input:focus-visible + .cp-ld-my__track { outline: 2px solid var(--cp-ld-accent); outline-offset: 2px; }
+.cp-ld-my__copy { font: inherit; font-size: .85em; background: none; border: 0; color: var(--cp-ld-accent); text-decoration: underline; cursor: pointer; padding: 4px; }
+.cp-ld-my__share-note { flex-basis: 100%; margin: 0; font-size: .8em; color: #50575e; min-height: 1em; }
+
+.cp-ld-my__search { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; }
+.cp-ld-my__search input { flex: 1; max-width: 420px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--cp-ld-line); border-radius: 6px; font: inherit; }
+.cp-ld-my__shown { font-size: .85em; color: var(--cp-ld-mute); }
+.cp-ld-my__more { font-size: .85em; color: var(--cp-ld-mute); }
+
+.cp-ld-my__empty { text-align: center; padding: 48px 16px; border: 1px dashed var(--cp-ld-line); border-radius: 10px; }
+.cp-ld-my__empty p { margin: .3em 0; }
+.cp-ld-my__empty-icon { display: inline-block; width: 44px; height: 44px; border-radius: 50%; background: var(--cp-ld-soft); margin-bottom: 8px; position: relative; }
+.cp-ld-my__empty-icon::after { content: "★"; position: absolute; inset: 0; display: grid; place-items: center; color: #a7aaad; font-size: 20px; }
+.cp-ld-my--out { text-align: center; padding: 32px 16px; border: 1px solid var(--cp-ld-line); border-radius: 10px; }
+
+.cp-ld-my__viewer { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+.cp-ld-my__viewer::backdrop { background: rgba(0, 0, 0, .8); }
+.cp-ld-my__viewer img { display: block; max-width: 94vw; max-height: 88vh; width: auto; height: auto; border-radius: 4px; background: #fff; }
+.cp-ld-my__close {
+	position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; border: 0;
+	background: #fff; color: #1d2327; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+.cp-ld-my__close:focus-visible { outline: 3px solid var(--cp-ld-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cp-ld-my__pic img, .cp-ld-my__track, .cp-ld-my__track::after { transition: none; } }

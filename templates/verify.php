@@ -117,6 +117,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<?php endif; ?>
 
+		<?php
+		/**
+		 * After the status on a genuine certificate's verification page (the certificate store shows a shared
+		 * certificate's picture here).
+		 *
+		 * @param int $user_id   The learner.
+		 * @param int $course_id The course, quiz or group.
+		 */
+		do_action( 'cp_ld_verify_after_status', (int) $user_id, (int) $course_id );
+		?>
+
 		<?php if ( $post ) : ?>
 		<!-- Content details -->
 		<div class="vc-section">
