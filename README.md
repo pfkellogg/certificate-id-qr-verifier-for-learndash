@@ -147,9 +147,14 @@ Deactivate *Certificate Tracker for LearnDash* and *Certificate Verifier for Lea
 
 The saved record is never deleted, not even when this plugin is.
 
-## A free certificate background
+## Free certificate backgrounds
 
-[`samples/certificate-background-landscape.jpg`](samples/certificate-background-landscape.jpg): US Letter landscape, 200 dpi, navy and gold with a seal. Set the certificate to **Letter / Landscape** in its LearnDash settings and make this its featured image. (The HTML it's drawn from is next to it, to change the colours.)
+Two US Letter backgrounds, 200 dpi, navy and gold with a seal. Make one the certificate's featured image and set its LearnDash page size to match. (The HTML each is drawn from is next to it, to change the colours.)
+
+- **Landscape:** [`samples/certificate-background-landscape.jpg`](samples/certificate-background-landscape.jpg). Set the certificate to **Letter / Landscape**. For the QR code: `[cp_ld_certificate qr_x="211" qr_y="148" qr_size="26"]`.
+- **Portrait:** [`samples/certificate-background-portrait.jpg`](samples/certificate-background-portrait.jpg). Set the certificate to **Letter / Portrait**. Put the title on two lines ("Certificate" / "of Completion"): the gold line sits under the second one. For the QR code, to the right of the seal and clear of the corner: `[cp_ld_certificate qr_x="150" qr_y="212" qr_size="28"]`.
+
+![Portrait sample](samples/certificate-portrait-preview.jpg)
 
 ## Optional: a learner photo
 
