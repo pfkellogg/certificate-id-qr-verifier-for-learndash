@@ -4,7 +4,7 @@ Tags: learndash, certificate, qr code, verification, lms
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,11 @@ The QR code is made by the plugin itself, on your server. It doesn't use an outs
 
 = Where things go =
 
-With no setup, every certificate gets the QR code in the bottom-right corner, labelled "Scan to verify". The ID is printed only where you put its shortcode. To move the QR code, or to print the ID, put these shortcodes in your LearnDash certificate (positions are in millimetres from the top-left corner of the page):
+With no setup, every certificate gets the QR code in the bottom-right corner, labelled "Scan to verify". The ID is printed only where you put its shortcode.
+
+To move the QR code, open the certificate (LearnDash LMS → Certificates) and use the **Certificate layout** box: drag the QR code (and the learner photo, when photos are on) on a picture of the page, or click **Landscape** or **Portrait** to start from the included navy-and-gold background, which sets the page direction, the featured image and the positions in one go.
+
+To print the ID, or to set the positions in the template instead, put these shortcodes in your LearnDash certificate (positions are in millimetres from the top-left corner of the page):
 
 * `[cp_ld_certificate qr_x="240" qr_y="155" qr_size="36" show_url="1"]` — where the QR code goes, its size, and (with `show_url="1"`) the verification link printed under it.
 * `[cp_ld_certificate_id prefix="FSB" size="5"]` — the certificate ID, with your own prefix (CERT if you leave it out). The verification page shows the same ID.
@@ -71,7 +75,7 @@ The saved record is never deleted, not even when this plugin is deleted.
 
 = Free certificate backgrounds =
 
-The plugin's GitHub page has two certificate backgrounds, landscape and portrait (US Letter, navy and gold, with a seal), that you can use as the certificate's featured image, with the QR code settings for each: https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash
+Two certificate backgrounds come with the plugin, landscape and portrait (US Letter, navy and gold, with a seal). One click in the Certificate layout box adds one to the Media Library and makes it the certificate's featured image.
 
 = Optional: a learner photo =
 
@@ -164,6 +168,10 @@ It needs your site to be able to reach itself (Tools → Site Health, "loopback 
 6. Approval numbers by date, on the course edit screen.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: the Certificate layout box on each certificate's edit screen. Drag the QR code and the learner photo into place on a picture of the page (or type the millimetres, or use the arrow keys), and print the link under the code if you like. Numbers in the template's [cp_ld_certificate] shortcode still win, so nothing moves on certificates you already have.
+* New: Landscape and Portrait starting points with the included navy-and-gold backgrounds: one click sets the page direction, the featured image and where the QR code and photo go.
 
 = 1.3.0 =
 * New, optional: the certificate store. Keep a copy of every certificate (PDF and picture), saved when it's earned or first opened; email it to the learner with copies to group leaders, the admin or other addresses; find, view, email and export them under LearnDash LMS → Certificate Store; a My Certificates page and block for learners, who can share a certificate on its verification page; group leaders see their learners'. Off until you switch it on.

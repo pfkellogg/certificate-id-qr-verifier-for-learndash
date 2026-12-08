@@ -75,7 +75,9 @@ class CP_LD_Certificate_Gate {
 			$cert_post = get_post( $cert_id );
 			if ( $cert_post ) { $raw_content = $cert_post->post_content; }
 		}
-		$sc = self::parse_template_overrides( $raw_content );
+		// Positions: the template's [cp_ld_certificate qr_x=".."] numbers, then the layout chosen on the certificate's
+		// edit screen (class-layout.php), then the automatic corners.
+		$sc = self::parse_template_overrides( $raw_content ) + ( $cert_id ? CP_LD_Layout::get( $cert_id ) : array() );
 
 		$pdf->SetAutoPageBreak( false );
 		while ( $pdf->getNumPages() > 1 ) { $pdf->deletePage( $pdf->getNumPages() ); }

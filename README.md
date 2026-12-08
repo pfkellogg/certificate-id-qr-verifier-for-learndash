@@ -147,9 +147,15 @@ Deactivate *Certificate Tracker for LearnDash* and *Certificate Verifier for Lea
 
 The saved record is never deleted, not even when this plugin is.
 
+## Certificate layout: drag the QR code into place
+
+Open a certificate (LearnDash LMS → Certificates). The **Certificate layout** box shows the page with its background (the featured image), the QR code with "Scan to verify" under it, and the learner photo when photos are on. Drag them, type millimetres, or use the arrow keys (Shift moves 5 mm). Click **Landscape** or **Portrait** to start from the navy-and-gold background: it sets LearnDash's page direction, adds the background to the Media Library, makes it the featured image and puts the QR code next to the seal. Then **Update** the certificate.
+
+Numbers typed in the template's `[cp_ld_certificate qr_x="…"]` shortcode still win (the box says so), so certificates you already have don't move.
+
 ## Free certificate backgrounds
 
-Two US Letter backgrounds, 200 dpi, navy and gold with a seal. Make one the certificate's featured image and set its LearnDash page size to match. (The HTML each is drawn from is next to it, to change the colours.)
+Two US Letter backgrounds, 200 dpi, navy and gold with a seal; both come with the plugin (the layout box adds them in one click). To use one by hand, make it the certificate's featured image and set its LearnDash page size to match. (The HTML each is drawn from is next to it, to change the colours.)
 
 - **Landscape:** [`samples/certificate-background-landscape.jpg`](samples/certificate-background-landscape.jpg). Set the certificate to **Letter / Landscape**. For the QR code: `[cp_ld_certificate qr_x="211" qr_y="148" qr_size="26"]`.
 - **Portrait:** [`samples/certificate-background-portrait.jpg`](samples/certificate-background-portrait.jpg). Set the certificate to **Letter / Portrait**. Put the title on two lines ("Certificate" / "of Completion"): the gold line sits under the second one. For the QR code, to the right of the seal and clear of the corner: `[cp_ld_certificate qr_x="150" qr_y="212" qr_size="28"]`.

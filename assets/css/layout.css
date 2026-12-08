@@ -1,0 +1,23 @@
+/* Certificate layout chooser (class-layout.php, layout.js). */
+.cp-ld-layout-start { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cp-ld-layout-status { color: #2271b1; }
+.cp-ld-layout-mode { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.cp-ld-layout-stage-wrap { max-width: 640px; }
+.cp-ld-layout-stage { position: relative; background: #fff center / 100% 100% no-repeat; border: 1px solid #c3c4c7; box-shadow: 0 1px 4px rgba(0,0,0,.12); touch-action: none; user-select: none; }
+.cp-ld-layout-stage.cp-ld-no-bg { background-image: repeating-linear-gradient(45deg, #f6f7f7 0 10px, #fff 10px 20px); }
+.cp-ld-layout-item { position: absolute; cursor: grab; outline-offset: 2px; }
+.cp-ld-layout-item.is-dragging { cursor: grabbing; }
+.cp-ld-layout-item:focus-visible { outline: 2px solid #2271b1; }
+.cp-ld-layout-qr-box { background:
+	linear-gradient(#000 0 0) 0 0 / 30% 30% no-repeat, linear-gradient(#000 0 0) 100% 0 / 30% 30% no-repeat,
+	linear-gradient(#000 0 0) 0 100% / 30% 30% no-repeat,
+	repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 14% 14%, #fff; border: 2px solid #fff; box-sizing: border-box; }
+.cp-ld-layout-label { text-align: center; color: #3c3c3c; font-family: Helvetica, Arial, sans-serif; white-space: nowrap; margin-top: 2px; }
+.cp-ld-layout-url { text-align: right; color: #3c3c3c; font-family: Helvetica, Arial, sans-serif; white-space: nowrap; }
+.cp-ld-layout-photo { display: flex; align-items: center; justify-content: center; background: rgba(34,113,177,.18); border: 2px dashed #2271b1; box-sizing: border-box; color: #1d4f7a; font-size: 11px; }
+.cp-ld-layout[data-mode="auto"] .cp-ld-layout-item { opacity: .85; }
+.cp-ld-layout-fields th { text-align: left; padding: 8px 12px 8px 0; font-weight: 600; white-space: nowrap; }
+.cp-ld-layout-fields td label { display: inline-block; margin: 0 12px 6px 0; }
+.cp-ld-layout-fields input[type="number"] { width: 76px; }
+.cp-ld-no-photo .cp-ld-layout-photo, .cp-ld-no-photo .cp-ld-layout-photo-row { display: none; }
+.cp-ld-layout:not(.cp-ld-no-photo) .cp-ld-layout-photo-off { display: none; }
