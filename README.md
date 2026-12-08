@@ -147,6 +147,10 @@ Deactivate *Certificate Tracker for LearnDash* and *Certificate Verifier for Lea
 
 The saved record is never deleted, not even when this plugin is.
 
+## CEUs and other course fields: the smart postmeta shortcode
+
+Put `[cp_ld_postmeta key="ceu" before="CEUs: "]` in the certificate. It prints that field of the certificate's course, quiz or group (found from the certificate's link), or `post_id="123"` names the post. Fields from Advanced Custom Fields print as ACF formats them (choice labels, lists); plain custom fields work too. `after=""` adds text after the value, `empty=""` is printed when there is no value, and a value of 0 counts as a value. Patrick Kellogg's older `[pfk_postmeta]`, `[elc_postmeta]`, `[elc_certificate_course_postmeta]` and `[dvp_postmeta]` keep working, with their own attributes, when their plugins are switched off.
+
 ## Certificate layout: drag the QR code into place
 
 Open a certificate (LearnDash LMS → Certificates). The **Certificate layout** box shows the page with its background (the featured image), the QR code with "Scan to verify" under it, and the learner photo when photos are on. Drag them, type millimetres, or use the arrow keys (Shift moves 5 mm). Click **Landscape** or **Portrait** to start from the navy-and-gold background: it sets LearnDash's page direction, adds the background to the Media Library, makes it the featured image and puts the QR code next to the seal. Then **Update** the certificate.

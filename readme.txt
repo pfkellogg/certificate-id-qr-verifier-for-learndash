@@ -172,6 +172,8 @@ It needs your site to be able to reach itself (Tools → Site Health, "loopback 
 = 1.4.0 =
 * New: the Certificate layout box on each certificate's edit screen. Drag the QR code and the learner photo into place on a picture of the page (or type the millimetres, or use the arrow keys), and print the link under the code if you like. Numbers in the template's [cp_ld_certificate] shortcode still win, so nothing moves on certificates you already have.
 * New: Landscape and Portrait starting points with the included navy-and-gold backgrounds: one click sets the page direction, the featured image and where the QR code and photo go.
+* New: the smart postmeta shortcode. [cp_ld_postmeta key="ceu" before="CEUs: "] prints a course's, quiz's or group's own field on its certificate (CEUs, credit hours, an instructor), from Advanced Custom Fields or plain custom fields. The older [pfk_postmeta], [elc_postmeta], [elc_certificate_course_postmeta] and [dvp_postmeta] shortcodes keep working when their own plugins are switched off.
+* Fixed: the Approval numbers by date box was hidden by LearnDash's tabbed edit screen. It now shows on the Settings tab of courses, quizzes and groups.
 
 = 1.3.0 =
 * New, optional: the certificate store. Keep a copy of every certificate (PDF and picture), saved when it's earned or first opened; email it to the learner with copies to group leaders, the admin or other addresses; find, view, email and export them under LearnDash LMS → Certificate Store; a My Certificates page and block for learners, who can share a certificate on its verification page; group leaders see their learners'. Off until you switch it on.

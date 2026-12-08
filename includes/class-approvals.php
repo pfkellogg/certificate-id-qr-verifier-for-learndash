@@ -29,6 +29,7 @@ class CP_LD_Approvals {
 		add_action( 'add_meta_boxes', array( $this, 'add_box' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'save_post', array( $this, 'save_box' ), 10, 2 );
+		add_filter( 'learndash_header_tab_menu', array( $this, 'show_in_settings_tab' ), 10, 3 );
 		add_shortcode( 'cp_ld_approval_number', array( $this, 'approval_shortcode' ) );
 		add_shortcode( 'cp_ld_certificate_expires', array( $this, 'expires_shortcode' ) );
 		add_shortcode( 'cp_ld_certificate_status', array( $this, 'status_shortcode' ) );
@@ -46,6 +47,24 @@ class CP_LD_Approvals {
 			return;
 		}
 		wp_enqueue_script( 'cp-ld-approvals', CP_LD_URL . 'assets/js/approvals.js', array(), CP_LD_VERSION, true );
+	}
+
+	/**
+	 * LearnDash's tabbed edit screens show only the meta boxes listed under one of their tabs and hide the others:
+	 * list this box under the Settings tab of courses, quizzes and groups.
+	 */
+	public function show_in_settings_tab( $tabs, $menu_tab_key = '', $post_type = '' ) {
+		if ( ! is_array( $tabs ) || ! in_array( $post_type, self::post_types(), true ) ) {
+			return $tabs;
+		}
+		foreach ( $tabs as $i => $tab ) {
+			if ( isset( $tab['id'] ) && $post_type . '-settings' === $tab['id'] ) {
+				$tabs[ $i ]['metaboxes']   = isset( $tab['metaboxes'] ) ? (array) $tab['metaboxes'] : array();
+				$tabs[ $i ]['metaboxes'][] = 'cp-ld-approval-numbers';
+				return $tabs;
+			}
+		}
+		return $tabs;
 	}
 
 	private static function post_types() {

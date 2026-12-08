@@ -35,6 +35,7 @@ require_once CP_LD_DIR . 'includes/class-settings.php';
 require_once CP_LD_DIR . 'includes/class-legacy-elc.php';
 require_once CP_LD_DIR . 'includes/class-approvals.php';
 require_once CP_LD_DIR . 'includes/class-layout.php';
+require_once CP_LD_DIR . 'includes/class-postmeta.php';
 foreach ( array( '', '-db', '-files', '-images', '-capture', '-earned', '-email', '-settings', '-admin', '-learner', '-privacy' ) as $cp_ld_part ) {
 	require_once CP_LD_DIR . 'includes/store/class-store' . $cp_ld_part . '.php';
 }
@@ -47,6 +48,7 @@ new CP_LD_Photo_Block();
 new CP_LD_Legacy_ELC();
 new CP_LD_Approvals();
 new CP_LD_Layout();
+new CP_LD_Postmeta();
 new CP_LD_Settings();
 add_action( 'plugins_loaded', array( 'CP_LD_Store', 'init' ), 20 ); // (after Certificate Library, if it is there)
 add_filter( 'determine_current_user', array( 'CP_LD_Store_Earned', 'key_user' ), 30 ); // the store's one-time key (class-store-earned.php)
