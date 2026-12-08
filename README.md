@@ -21,7 +21,11 @@ Free and open source (GPL).
 - **Built for certifications that repeat.** Courses and quizzes that must be retaken every year get dates in one shortcode: the certificate and the verification page say *Valid*, *Expired* or *Not active* by themselves. Next year, change two dates.
 - **Approval numbers that follow the calendar.** State boards and accrediting bodies issue a new approval number every period. Each certificate shows the number that was valid on the day the learner finished, forever.
 - **eLearning Complete compatible.** Replaces the old *Certificate Tracker* and *Certificate Verifier for LearnDash*: their saved IDs, shortcodes and printed QR codes keep working.
+- **CEUs on the certificate.** `[cp_ld_postmeta key="ceu"]` prints any course field, from Advanced Custom Fields or plain custom fields; Patrick Kellogg's older `[pfk_postmeta]`, `[elc_postmeta]` and `[dvp_postmeta]` keep working.
+- **No masquerading.** With photos on, the learner's photo is frozen with the certificate when it's issued. Change the profile photo later and the certificate, its saved copy and the verification page keep the original: one source of truth, so students can't piggyback on one profile.
 - **Smart shortcodes.** Small, single-purpose shortcodes you drop into any LearnDash certificate.
+
+▶ **Every feature in 5 minutes:** https://youtu.be/oKOLbVaC-Ps
 
 ![A certificate](.wordpress-org/screenshot-1.png)
 
@@ -100,7 +104,7 @@ Next year: `start="2027-01-01" end="2028-01-01"`. Nothing else to change: the ve
 
 ### `[cp_ld_approval_number]`: the approval number of the day
 
-On each course, quiz or group, fill in **Approval numbers by date** (one row per period):
+On each course, quiz or group, fill in **Approval numbers by date** on its **Settings** tab (one row per period):
 
 ![Approval numbers by date](.wordpress-org/screenshot-6.png)
 
@@ -169,6 +173,8 @@ Two US Letter backgrounds, 200 dpi, navy and gold with a seal; both come with th
 ## Optional: a learner photo
 
 **Settings → Certificate Verifier** can require a photo of the learner on certificates and the verification page, uploaded with the **Certificate Photo Upload** block. It's off by default. When it's on, learners without a photo use their Gravatar (loaded from gravatar.com).
+
+The photo is a snapshot: it is frozen on each certificate the first time the certificate is made (`uploads/cp-ld-cert-photos/`). If the learner changes their photo later, the certificate, the store's saved copy and the verification page all keep the original, so the snapshot is the single source of truth and nobody can put their own face on someone else's account. Every photo change is logged. The snapshots are cleared only when an admin resets that learner's LearnDash course data.
 
 ## Privacy
 

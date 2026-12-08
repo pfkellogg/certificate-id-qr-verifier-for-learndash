@@ -19,6 +19,10 @@ A certificate is only worth something if people can trust it. This plugin adds t
 
 It needs LearnDash. Without it the plugin does nothing and says so on the Plugins screen.
 
+Every feature, in a 5-minute video:
+
+https://www.youtube.com/watch?v=oKOLbVaC-Ps
+
 The link in the QR code is signed with your site's secret keys, so it can't be forged: change one character, or point it at another learner, and the page says "Certificate could not be verified". If the learner's course data is deleted, the certificate no longer verifies. Nothing extra is stored in the database.
 
 The QR code is made by the plugin itself, on your server. It doesn't use an outside QR service.
@@ -38,7 +42,13 @@ To print the ID, or to set the positions in the template instead, put these shor
 
 Courses approved by a state board or an accrediting body often get a new approval number every year. A certificate must show the number that was valid when the learner completed it, so learners who finished last year keep last year's number.
 
-On each course (or quiz, or group) fill in **Approval numbers by date**: one row per period, with From, To and the number. Then put `[cp_ld_approval_number before="Approval #: "]` in the certificate. The verification page shows the number as well. When a new number arrives, add a row. Certificates already issued keep theirs. If no period covers the completion date, nothing is printed (or `default="..."`).
+On each course (or quiz, or group) fill in **Approval numbers by date**, on its **Settings** tab: one row per period, with From, To and the number. Then put `[cp_ld_approval_number before="Approval #: "]` in the certificate. The verification page shows the number as well. When a new number arrives, add a row. Certificates already issued keep theirs. If no period covers the completion date, nothing is printed (or `default="..."`).
+
+= CEUs and other course fields =
+
+`[cp_ld_postmeta key="ceu" before="CEUs: "]` prints a field of the certificate's course, quiz or group: CEUs, credit hours, an instructor, anything. Make the field with **Advanced Custom Fields** (its choice labels and lists print as ACF formats them) or use a plain custom field. `after="..."` adds text after the value, `empty="..."` is printed when there is none (a value of 0 counts as a value), and `post_id="123"` reads another post.
+
+The older shortcodes for this, `[pfk_postmeta]`, `[elc_postmeta]`, `[elc_certificate_course_postmeta]` (eLearning Complete) and `[dvp_postmeta]` (SlashDash), keep working with their own attributes when their plugins are switched off.
 
 = Expiration dates =
 
@@ -79,7 +89,7 @@ Two certificate backgrounds come with the plugin, landscape and portrait (US Let
 
 = Optional: a learner photo =
 
-Under **Settings → Certificate Verifier** you can also require a photo of the learner: certificates then show it, the verification page shows it too, and learners without a photo are asked to upload one (with the **Certificate Photo Upload** block) before they can download a certificate. The photo is frozen on each certificate when it's first issued, and photo changes are logged. It's off unless you switch it on.
+Under **Settings → Certificate Verifier** you can also require a photo of the learner: certificates then show it, the verification page shows it too, and learners without a photo are asked to upload one (with the **Certificate Photo Upload** block) before they can download a certificate. The photo is frozen on each certificate when it's first issued: if the learner changes their profile photo later, the certificate, its saved copy and the verification page keep the original. That snapshot is the one source of truth, so nobody can put their own face on someone else's account and pass the certificate off as theirs. Photo changes are logged. It's off unless you switch it on.
 
 = Optional: keep a copy of every certificate =
 
