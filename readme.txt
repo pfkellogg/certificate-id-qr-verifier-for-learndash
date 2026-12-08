@@ -69,9 +69,9 @@ This plugin replaces the older pair **Certificate Tracker for LearnDash** and **
 
 The saved record is never deleted, not even when this plugin is deleted.
 
-= A free certificate background =
+= Free certificate backgrounds =
 
-The plugin's GitHub page has a landscape certificate background (US Letter, navy and gold, with a seal) that you can use as the certificate's featured image: https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash
+The plugin's GitHub page has two certificate backgrounds, landscape and portrait (US Letter, navy and gold, with a seal), that you can use as the certificate's featured image, with the QR code settings for each: https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash
 
 = Optional: a learner photo =
 
