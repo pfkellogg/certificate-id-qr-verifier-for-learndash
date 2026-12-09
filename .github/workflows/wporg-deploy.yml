@@ -8,6 +8,8 @@ on:
   workflow_dispatch:
 jobs:
   deploy:
+    # Only the public repo has the SVN password; the private working copy skips this job.
+    if: github.repository == 'pfkellogg/certificate-id-qr-verifier-for-learndash'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
